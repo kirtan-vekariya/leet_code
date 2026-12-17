@@ -14,17 +14,22 @@ public:
     string serialize(TreeNode* root) {
         string data;
         if(root == nullptr)return data;
+        data += to_string(root->val) + ',';
         queue<TreeNode*> q;
         q.push(root);
         while(!q.empty()){
             TreeNode* node = q.front();
             q.pop();
-            if(node == nullptr)data += "#,";
-            else data += to_string(node->val) + ',';
-            if(node != nullptr){
+            if(node->left != nullptr){
                 q.push(node->left);
-                q.push(node->right);
+                data += to_string(node->left->val) + ',';
             }
+            else data += "#,";
+            if(node->right != nullptr){
+                q.push(node->right);
+                data += to_string(node->right->val) + ',';
+            }
+            else data += "#,";
         }
         return data;
     }
