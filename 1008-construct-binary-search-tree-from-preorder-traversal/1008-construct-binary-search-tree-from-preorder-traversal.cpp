@@ -11,24 +11,15 @@
  */
 class Solution {
 public:
-TreeNode* f(vector<int>& preorder, int start, int end){
-    if(start > end){
-        return NULL;
-    }
-    TreeNode* root = new TreeNode(preorder[start]);
-    int rootval = preorder[start];
-    int leftend = end + 1;
-    for(int i = start + 1; i <= end; i++){
-        if(preorder[i] > rootval){
-            leftend = i;
-            break;
-        }
-    }
-    root->left = f(preorder, start + 1, leftend - 1);
-    root->right = f(preorder, leftend, end);
+TreeNode* f(vector<int>& preorder, int& i, int bound){
+    if(i == preorder.size() || preorder[i] > bound)return NULL;
+    TreeNode* root = new TreeNode(preorder[i++]);
+    root->left = f(preorder, i, root->val);
+    root->right = f(preorder, i, bound);
     return root;
 }
     TreeNode* bstFromPreorder(vector<int>& preorder) {
-        return f(preorder, 0, preorder.size() - 1);
+        int i = 0;
+        return f(preorder, i, INT_MAX);
     }
 };
